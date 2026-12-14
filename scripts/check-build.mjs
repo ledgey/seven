@@ -17,7 +17,9 @@ for (const route of routes) {
   assert(!page.includes('{%'), 'Unconverted Django template tag');
   const ids = new Set([...page.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]));
   for (const [, value] of page.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
-    if (value.startsWith('#') && value.length > 1) {
+    if (value.startsWith('/#')) {
+      assert(html.includes('id="' + value.slice(2) + '"'), 'Missing homepage anchor ' + value);
+    } else if (value.startsWith('#') && value.length > 1) {
       assert(ids.has(value.slice(1)), 'Missing anchor ' + value);
     } else if (value.startsWith('/')) {
       await access(resolve('dist', value.slice(1) + (value.endsWith('/') ? 'index.html' : '')));
