@@ -42,7 +42,7 @@ a:hover .link-arrow,a:focus-visible .link-arrow{transform:translateX(3px)}
 
 .shop h1 { font-size: clamp(2.6rem, 6vw, 6rem); }
 .shop .intro { max-width: 42ch; }
-.shop .hours h2 {
+.shop .hours :is(h2, h3) {
   font-size: .8rem;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -53,4 +53,23 @@ a:hover .link-arrow,a:focus-visible .link-arrow{transform:translateX(3px)}
 @media (max-width: 480px) {
   .location .button, .location .text-link, .shop .button { gap: .8rem; }
   .location .button, .shop .button { padding-inline: 1rem; }
+}
+
+/* Keep the text first on small screens and alternate photos on wider displays. */
+.uphall .hero:nth-child(even) { background: #eee8e2; }
+.uphall .intro:last-child { margin-bottom: 0; }
+.uphall .button { gap: 1rem; }
+.uphall .hero-photo img { object-position: 50% 34%; }
+.uphall #dogs-title { max-width: 10ch; }
+.uphall [aria-labelledby="dogs-title"] img { object-position: 50% 10%; }
+.uphall [aria-labelledby="drinks-title"] img { object-position: 66% 78%; }
+.uphall #visit img { object-position: 50% 74%; }
+@media (min-width: 801px) {
+  .uphall [aria-labelledby="dogs-title"] .hero-photo { min-height: min(60vw, 960px); }
+  .uphall .hero:nth-child(even) .hero-photo { order: -1; }
+}
+@media (max-width: 800px) {
+  .uphall .hero-photo { min-height: 0; aspect-ratio: 5 / 4; }
+  .uphall [aria-labelledby="dogs-title"] .hero-photo,
+  .uphall #visit .hero-photo { aspect-ratio: 4 / 5; max-height: 740px; }
 }
