@@ -73,3 +73,19 @@ a:hover .link-arrow,a:focus-visible .link-arrow{transform:translateX(3px)}
   .uphall [aria-labelledby="dogs-title"] .hero-photo,
   .uphall #visit .hero-photo { aspect-ratio: 4 / 5; max-height: 740px; }
 }
+
+.belfast .button { gap: 1rem; }
+.belfast .hero:first-child img { object-position: 76% center; }
+.belfast .hero:nth-child(2) { background: #eee8e2; }
+.belfast .hero:nth-child(2) img { object-position: 25% center; }
+.belfast .text-link, .belfast .social-links { margin-top: 0; }
+.belfast-visit { max-width: 1600px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; }
+.belfast-visit .hero-copy:first-child { border-right: 1px solid var(--line); }
+@media (min-width: 801px) {
+  .belfast .hero:nth-child(2) .hero-photo { order: -1; }
+}
+@media (max-width: 800px) {
+  .belfast .hero-photo { min-height: 0; aspect-ratio: 5 / 4; }
+  .belfast-visit { grid-template-columns: 1fr; }
+  .belfast-visit .hero-copy:first-child { border-right: 0; border-bottom: 1px solid var(--line); }
+}
