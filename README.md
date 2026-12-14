@@ -2,7 +2,7 @@
 
 A static website for Belfast and Uphall, preserving the new branding, location-specific socials, shared opening hours, Irish/local supplier copy and dog-friendly welcome.
 
-This branch is `nodejs-vite-linode`, based on the latest `brand-refresh-uphall` branch. It replaces Django with HTML, CSS and a small JavaScript file. No Python, database, secret key, React, PM2 or production Node process is required. Node.js runs the development/build tools; Caddy serves the built files on Linode.
+This review branch builds on `nodejs-vite-linode` and serves three static HTML pages. No Python, database, secret key, React, PM2 or production Node process is required. Node.js runs the development/build tools; Caddy serves the built files on Linode.
 
 ## 1. Test on your Mac
 
@@ -11,7 +11,7 @@ Install **Node.js 24.x** from https://nodejs.org/en/download (includes npm). If 
 For a separate checkout, which avoids disturbing your Django copy:
 
 ```bash
-git clone --branch nodejs-vite-linode https://github.com/ledgey/seven.git seven-node
+git clone --branch seo-local-search https://github.com/ledgey/seven.git seven-node
 cd seven-node
 npm ci
 npm run dev
@@ -19,7 +19,7 @@ npm run dev
 
 Open http://127.0.0.1:5173/. Changes to `index.html` and `src/brand.css` update the preview. Stop with Ctrl+C. If a port is already in use, stop the old process or use `npm run dev -- --port 5174`.
 
-If switching your existing checkout instead, commit or stash your own changes first, then use `git fetch origin` and `git switch nodejs-vite-linode`. You can leave the Python environment with `deactivate`; it is not used here.
+If switching your existing checkout instead, commit or stash your own changes first, then use `git fetch origin` and `git switch seo-local-search`. You can leave the Python environment with `deactivate`; it is not used here.
 
 Test the actual production files before deploying:
 
@@ -29,13 +29,15 @@ npm run check
 npm run preview
 ```
 
-Open http://127.0.0.1:4173/. Check desktop and phone-sized layouts, both shops' hours, all four social links and directions links. `npm run check` checks built asset references, anchors and key content; it does not verify third-party profile availability. `vite preview` is for local testing, not production hosting.
+Review http://127.0.0.1:4173/, http://127.0.0.1:4173/belfast/ and http://127.0.0.1:4173/uphall/. Check desktop and phone-sized layouts, both shops' hours, all four social links and directions links. `npm run check` checks built asset references, anchors and key content; it does not verify third-party profile availability. `vite preview` is for local testing, not production hosting.
 
 ## 2. What to edit and how routing works
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Copy, locations, hours, social links and metadata |
+| `index.html` | Homepage and location cards |
+| `belfast/index.html`, `uphall/index.html` | Shop copy, hours, directions, socials and local business JSON-LD |
+| `public/sitemap.xml`, `public/robots.txt` | Public page URLs and sitemap discovery |
 | `src/brand.css` | Brand styles and responsive layouts |
 | `src/main.js` | Updates the copyright year |
 | `public/images/` | Logos, favicon and photos |
@@ -45,7 +47,9 @@ Open http://127.0.0.1:4173/. Check desktop and phone-sized layouts, both shops' 
 
 Navigation uses `/#our-coffee`, `/#locations` and `/#socials`. No client-side router is needed. Unknown paths return 404 rather than silently loading the homepage. Old Django `/admin/` routes are not carried over. Future separate pages must be added as HTML build entries and built explicitly; this is not an automatic dynamic-routing framework.
 
-The source branch referenced `coffee_photO.png` and `seven-favicon.png`, but neither file was committed. This branch uses the existing `latte-art.jpg` and `seven-favicon.svg` to avoid broken images. To use your replacements, add them under `public/images/`, change their references in `index.html`, and set the favicon MIME type correctly (`image/png` for PNG).
+When changing an address, opening hours or profile, update the homepage, the relevant shop page and its JSON-LD. Keep the canonical URLs on https://seven-coffee.com/ even during local review. The two shop pages use directory indexes served by Caddy. Keep future locations out of the sitemap until their details are public.
+
+After release, submit https://seven-coffee.com/sitemap.xml in Google Search Console and link each Google Business Profile to the corresponding shop page. Compare clicks and impressions by page and local query over time.
 
 Existing Google Fonts and analytics snippets are preserved. Font loading and analytics require external network access. The old `UA-…` analytics ID has not been upgraded or verified; this conversion does not change tracking configuration.
 

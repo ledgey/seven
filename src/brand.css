@@ -39,3 +39,18 @@ a:hover .link-arrow,a:focus-visible .link-arrow{transform:translateX(3px)}
   margin-bottom: 0;
   font-size: clamp(2rem, 5vw, 3.7rem);
 }
+
+.shop h1 { font-size: clamp(2.6rem, 6vw, 6rem); }
+.shop .intro { max-width: 42ch; }
+.shop .hours h2 {
+  font-size: .8rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: .8rem;
+}
+.shop .social-links { margin-top: 1rem; flex-wrap: wrap; gap: 1.5rem; }
+@media (max-width: 480px) {
+  .location .button, .location .text-link, .shop .button { gap: .8rem; }
+  .location .button, .shop .button { padding-inline: 1rem; }
+}
