@@ -11,7 +11,7 @@ if ('IntersectionObserver' in window && !motionPreference.matches) {
       observer.unobserve(entry.target);
     }
   }, { threshold: 0.12 });
-  document.querySelectorAll('.coffee-section > *, .location, .moments figure, .shop .hero:not(:first-child) > *').forEach(element => observer.observe(element));
+  document.querySelectorAll('.coffee-section > *, .location, .moments figure, .shop .hero:not(:first-child) > *, .story-chapter > *, .story-ending > *').forEach(element => observer.observe(element));
   motionPreference.addEventListener('change', (event) => {
     if (event.matches) observer.disconnect();
   });
