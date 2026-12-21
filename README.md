@@ -2,13 +2,13 @@
 
 A static website for Belfast and Uphall, preserving the new branding, location-specific socials, shared opening hours, Irish/local supplier copy and dog-friendly welcome.
 
-This review branch builds on `nodejs-vite-linode` and serves three static HTML pages. No Python, database, secret key, React, PM2 or production Node process is required. Node.js runs the development/build tools; Caddy serves the built files on Linode.
+The `nodejs-vite-linode` branch serves three static HTML pages. No Python, database, secret key, React, PM2 or production Node process is required. Node.js runs the development/build tools; Caddy serves the built files on Linode.
 
-## Design review
+## Current design
 
-`design-cafe-refresh` is a visual review branch. It adds a framed cream layout, an atmospheric homepage photo, serif headings, photo-led location cards and a small gallery. Both location pages use the same styling. Original photos are reused, and URLs, metadata, structured data, hours and social links are retained. Scroll reveals respect reduced-motion preferences; all content is visible when JavaScript is disabled. No video or new runtime dependencies are required.
+The café refresh adds a framed cream layout, an atmospheric homepage photo, DM Sans headings, photo-led location cards and a small gallery. Both location pages use the same styling. Original photos are reused, and URLs, metadata, structured data, hours and social links are retained. Scroll reveals respect reduced-motion preferences; all content is visible when JavaScript is disabled. No video or new runtime dependencies are required.
 
-Review locally before merging or deploying. The live branch is `nodejs-vite-linode`.
+Review locally before deploying. The deployment branch is `nodejs-vite-linode`.
 
 ## 1. Test on your Mac
 
@@ -17,7 +17,7 @@ Install **Node.js 24.x** from https://nodejs.org/en/download (includes npm). If 
 For a separate checkout, which avoids disturbing your Django copy:
 
 ```bash
-git clone --branch design-cafe-refresh https://github.com/ledgey/seven.git seven-node
+git clone --branch nodejs-vite-linode https://github.com/ledgey/seven.git seven-node
 cd seven-node
 npm ci
 npm run dev
@@ -25,7 +25,7 @@ npm run dev
 
 Open http://127.0.0.1:5173/. Changes to `index.html`, `src/brand.css` and `src/refresh.css` update the preview. Stop with Ctrl+C. If a port is already in use, stop the old process or use `npm run dev -- --port 5174`.
 
-If switching your existing checkout instead, commit or stash your own changes first, then use `git fetch origin` and `git switch design-cafe-refresh`. You can leave the Python environment with `deactivate`; it is not used here.
+If switching your existing checkout instead, commit or stash your own changes first, then use `git fetch origin` and `git switch nodejs-vite-linode`. You can leave the Python environment with `deactivate`; it is not used here.
 
 Test the actual production files before deploying:
 
@@ -45,7 +45,7 @@ Review http://127.0.0.1:4173/, http://127.0.0.1:4173/belfast/ and http://127.0.0
 | `belfast/index.html`, `uphall/index.html` | Shop copy, hours, directions, socials and local business JSON-LD |
 | `public/sitemap.xml`, `public/robots.txt` | Public page URLs and sitemap discovery |
 | `src/brand.css` | Brand styles and responsive layouts |
-| `src/refresh.css` | Café refresh, photo layouts, serif headings and reduced-motion styles |
+| `src/refresh.css` | Café refresh, photo layouts, DM Sans headings and reduced-motion styles |
 | `src/main.js` | Copyright year and optional scroll reveals |
 | `public/images/` | Logos, favicon and photos |
 | `deploy/Caddyfile.example` | Example HTTPS server configuration |
