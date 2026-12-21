@@ -3,7 +3,7 @@ import { readFile, access } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const base = 'https://seven-coffee.com';
-const routes = ['/', '/belfast/', '/uphall/'];
+const routes = ['/', '/belfast/', '/our-story/', '/uphall/'];
 const sitemap = await readFile('dist/sitemap.xml', 'utf8');
 assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]).sort(),
   routes.map(route => base + route));
@@ -32,6 +32,12 @@ for (const route of routes) {
   const data = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(data.url, base + route);
   if (route === '/') continue;
+  if (route === '/our-story/') {
+    assert.equal(data['@type'], 'AboutPage');
+    assert(page.includes('Good coffee.<br>Happy days.'));
+    assert(html.includes('href="/our-story/"'));
+    continue;
+  }
 
   assert(html.includes('href="' + route + '"'));
   assert.equal(data['@type'], 'CafeOrCoffeeShop');

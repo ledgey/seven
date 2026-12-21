@@ -131,3 +131,10 @@ footer { background: transparent; color: var(--green); border-radius: 0 0 22px 2
 @media(max-width:800px) {
   :root { --photo-softness: .5px; }
 }
+
+/* Keep the story link visible alongside the two existing mobile links. */
+@media(max-width:600px) {
+ .site-header { grid-template-columns: 1fr; justify-items: center; gap: 0; padding-block: 8px 15px; }
+ .site-header nav { justify-self: center; gap: 1.5rem; }
+ .site-header nav a { font-size: .64rem; }
+}
