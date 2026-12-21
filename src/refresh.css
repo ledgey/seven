@@ -121,3 +121,13 @@ footer { background: transparent; color: var(--green); border-radius: 0 0 22px 2
  .button,.location-photo img { transition: none; }
  .button:hover,.location-photo:hover img,.location-photo:focus-visible img { transform: none; }
 }
+
+/* A light photographic softness; logos, captions and other text stay sharp.
+   Adjust this single value to change the effect, or use 0px to remove blur. */
+:root { --photo-softness: .7px; }
+:is(.hero-photo, .pastry-photo, .location-photo, .moments) img {
+  filter: blur(var(--photo-softness)) contrast(.97) saturate(.96);
+}
+@media(max-width:800px) {
+  :root { --photo-softness: .5px; }
+}
