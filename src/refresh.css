@@ -74,9 +74,6 @@ footer { background: transparent; color: var(--green); border-radius: 0 0 22px 2
 .shop .intro { font-size: 1rem; }
 .shop .hero:first-child { margin-top: 20px; }
 .shop.belfast [aria-labelledby="coffee-title"] .hero-photo,.shop.belfast #visit .hero-photo,.shop.uphall [aria-labelledby="dogs-title"] .hero-photo { min-height: min(53vw,760px); }
-/* Reveal only after intersection: content stays visible without JavaScript. */
-@keyframes arrive { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-.arriving { animation: arrive .75s ease both; }
 @media(min-width:1600px) { body { max-width: 1600px; margin: 24px auto; } }
 @media(max-width:1000px) { .header-note { display: none; } .site-header { grid-template-columns: auto 1fr; } .site-header nav { gap: 1.3rem; } .home-hero .photo-caption { display:none; } }
 @media(max-width:800px) {

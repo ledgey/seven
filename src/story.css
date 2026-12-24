@@ -27,20 +27,19 @@
  .story-ending { margin-top: 35px; padding: 55px 7%; }
 }
 
-/* Each story element arrives once, when it enters the viewport. */
-@keyframes story-arrive {
- from { opacity: .15; transform: translateY(24px); }
- to { opacity: 1; transform: none; }
-}
-.story .arriving { animation: story-arrive .85s cubic-bezier(.2,.7,.2,1) both; }
-@media(min-width:801px) {
- .story-photo.arriving { animation-delay: .12s; }
-}
-.story-ending h2.arriving { animation-delay: .1s; }
-.story-ending .button.arriving { animation-delay: .2s; }
-@media(prefers-reduced-motion:reduce) {
- .story .arriving { animation: none; }
-}
+/* Progressive enhancement: text scrolls naturally alongside one steady frame. */
+.story-panel { display: none; }
+.story-sequence.is-sticky { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8%; padding: 0 7%; align-items: start; }
+.is-sticky .story-panel { display: block; position: sticky; top: 10vh; height: 80vh; max-height: 850px; isolation: isolate; }
+.story-frame { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+.story-frame.is-active { opacity: 1; z-index: 1; }
+.story-frame img { width: 100%; height: calc(100% - 64px); object-fit: cover; border-radius: 14px; background: #eee8e2; filter: blur(var(--photo-softness)) contrast(.97) saturate(.96); }
+.story-frame figcaption { padding-top: 15px; font-size: .875rem; line-height: 1.6; color: var(--grey); }
+.is-sticky .story-chapter { display: flex; align-items: center; min-height: 90vh; padding: 60px 0; }
+.is-sticky .story-photo { display: none; }
 @media print {
- .story .arriving { animation: none; }
+ .story-sequence.is-sticky { display: block; padding: 0; }
+ .is-sticky .story-panel { display: none; }
+ .is-sticky .story-chapter { display: grid; min-height: 0; padding: 30px 7%; }
+ .is-sticky .story-photo { display: block; }
 }
